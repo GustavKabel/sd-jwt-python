@@ -1,0 +1,1837 @@
+{
+    "machine_info": {
+        "node": "sandbox",
+        "processor": "x86_64",
+        "machine": "x86_64",
+        "python_compiler": "GCC 13.3.0",
+        "python_implementation": "CPython",
+        "python_implementation_version": "3.12.3",
+        "python_version": "3.12.3",
+        "python_build": [
+            "main",
+            "Nov 25 2026 18:13:16"
+        ],
+        "release": "7.0.0-44-generic",
+        "system": "Linux",
+        "cpu": {
+            "python_version": "3.12.3.final.0 (64 bit)",
+            "cpuinfo_version": [
+                10,
+                1,
+                1
+            ],
+            "cpuinfo_version_string": "10.1.1",
+            "arch": "X86_64",
+            "bits": 64,
+            "count": 8,
+            "arch_string_raw": "x86_64",
+            "vendor_id_raw": "GenuineIntel",
+            "brand_raw": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+            "hz_advertised_friendly": "2.8000 GHz",
+            "hz_actual_friendly": "1.1742 GHz",
+            "hz_advertised": [
+                2800000000,
+                0
+            ],
+            "hz_actual": [
+                1174248000,
+                0
+            ],
+            "stepping": 1,
+            "model": 140,
+            "family": 6,
+            "flags": [
+                "3dnowprefetch",
+                "abm",
+                "acpi",
+                "adx",
+                "aes",
+                "aperfmperf",
+                "apic",
+                "arat",
+                "arch_capabilities",
+                "arch_perfmon",
+                "art",
+                "avx",
+                "avx2",
+                "avx512_bitalg",
+                "avx512_vbmi2",
+                "avx512_vnni",
+                "avx512_vp2intersect",
+                "avx512_vpopcntdq",
+                "avx512bitalg",
+                "avx512bw",
+                "avx512cd",
+                "avx512dq",
+                "avx512f",
+                "avx512ifma",
+                "avx512vbmi",
+                "avx512vbmi2",
+                "avx512vl",
+                "avx512vnni",
+                "avx512vpopcntdq",
+                "bmi1",
+                "bmi2",
+                "bts",
+                "cat_l2",
+                "cdp_l2",
+                "clflush",
+                "clflushopt",
+                "clwb",
+                "cmov",
+                "constant_tsc",
+                "cpuid",
+                "cpuid_fault",
+                "cx16",
+                "cx8",
+                "de",
+                "ds_cpl",
+                "dtes64",
+                "dtherm",
+                "dts",
+                "epb",
+                "ept",
+                "ept_ad",
+                "erms",
+                "est",
+                "f16c",
+                "flexpriority",
+                "flush_l1d",
+                "fma",
+                "fpu",
+                "fsgsbase",
+                "fsrm",
+                "fxsr",
+                "gfni",
+                "ht",
+                "hwp",
+                "hwp_act_window",
+                "hwp_epp",
+                "hwp_notify",
+                "hwp_pkg_req",
+                "ibpb",
+                "ibrs",
+                "ibrs_enhanced",
+                "ibt",
+                "ida",
+                "intel_pt",
+                "invpcid",
+                "lahf_lm",
+                "lm",
+                "mca",
+                "mce",
+                "md_clear",
+                "mmx",
+                "monitor",
+                "movbe",
+                "movdir64b",
+                "movdiri",
+                "msr",
+                "mtrr",
+                "nonstop_tsc",
+                "nopl",
+                "nx",
+                "ospke",
+                "osxsave",
+                "pae",
+                "pat",
+                "pbe",
+                "pcid",
+                "pclmulqdq",
+                "pdcm",
+                "pdpe1gb",
+                "pebs",
+                "pge",
+                "pku",
+                "pln",
+                "pni",
+                "popcnt",
+                "pqe",
+                "pse",
+                "pse36",
+                "pts",
+                "rdpid",
+                "rdrand",
+                "rdrnd",
+                "rdseed",
+                "rdt_a",
+                "rdtscp",
+                "rep_good",
+                "sdbg",
+                "sep",
+                "sha",
+                "sha_ni",
+                "smap",
+                "smep",
+                "split_lock_detect",
+                "ss",
+                "ssbd",
+                "sse",
+                "sse2",
+                "sse4_1",
+                "sse4_2",
+                "ssse3",
+                "stibp",
+                "syscall",
+                "tm",
+                "tm2",
+                "tpr_shadow",
+                "tsc",
+                "tsc_adjust",
+                "tsc_deadline_timer",
+                "tsc_known_freq",
+                "tscdeadline",
+                "umip",
+                "user_shstk",
+                "vaes",
+                "vme",
+                "vmx",
+                "vnmi",
+                "vpclmulqdq",
+                "vpid",
+                "x2apic",
+                "xgetbv1",
+                "xsave",
+                "xsavec",
+                "xsaveopt",
+                "xsaves",
+                "xtopology",
+                "xtpr"
+            ],
+            "l3_cache_size": 12582912,
+            "l2_cache_size": 5242880,
+            "l1_data_cache_size": 196608,
+            "l1_instruction_cache_size": 131072,
+            "l2_cache_line_size": 256,
+            "l2_cache_associativity": 7
+        }
+    },
+    "commit_info": {
+        "id": "b20289308d258438930e61dd9eb358aee926a178",
+        "time": "2026-11-27T14:41:42+01:00",
+        "author_time": "2026-11-27T14:41:42+01:00",
+        "dirty": false,
+        "project": "sd-jwt-python",
+        "branch": "main"
+    },
+    "benchmarks": [
+        {
+            "group": null,
+            "name": "test_benchmark_batch_req_creds[q1]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_req_creds[q1]",
+            "params": {
+                "batch_size": 1
+            },
+            "param": "q1",
+            "extra_info": {
+                "scheme": "saltbc_plus",
+                "batch_size": 1,
+                "peak_memory_bytes": 1694,
+                "retained_memory_bytes": 1590
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 9.187000614474528e-06,
+                "max": 0.00038826399941171985,
+                "mean": 1.157848239436585e-05,
+                "stddev": 7.025060226610363e-06,
+                "rounds": 109734,
+                "median": 1.0757999916677363e-05,
+                "iqr": 1.5779987734276801e-06,
+                "q1": 9.938001312548295e-06,
+                "q3": 1.1516000085975975e-05,
+                "iqr_outliers": 5817,
+                "stddev_outliers": 2425,
+                "outliers": "2425;5817",
+                "ld15iqr": 9.187000614474528e-06,
+                "hd15iqr": 1.3881000995752402e-05,
+                "ops": 86367.10459451968,
+                "total": 1.2705531870633422,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_req_creds[q10]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_req_creds[q10]",
+            "params": {
+                "batch_size": 10
+            },
+            "param": "q10",
+            "extra_info": {
+                "scheme": "saltbc_plus",
+                "batch_size": 10,
+                "peak_memory_bytes": 13668,
+                "retained_memory_bytes": 13500
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 9.020899960887618e-05,
+                "max": 0.0006075040000723675,
+                "mean": 0.00011400870657413362,
+                "stddev": 3.8440323535336215e-05,
+                "rounds": 11107,
+                "median": 0.00010528900020290166,
+                "iqr": 1.487400049882126e-05,
+                "q1": 9.842199870035984e-05,
+                "q3": 0.0001132959991991811,
+                "iqr_outliers": 805,
+                "stddev_outliers": 623,
+                "outliers": "623;805",
+                "ld15iqr": 9.020899960887618e-05,
+                "hd15iqr": 0.00013555700024880935,
+                "ops": 8771.259933115325,
+                "total": 1.266294703918902,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_req_creds[q50]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_req_creds[q50]",
+            "params": {
+                "batch_size": 50
+            },
+            "param": "q50",
+            "extra_info": {
+                "scheme": "saltbc_plus",
+                "batch_size": 50,
+                "peak_memory_bytes": 66324,
+                "retained_memory_bytes": 66156
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0004505239994614385,
+                "max": 0.001661906999288476,
+                "mean": 0.0005892112160310027,
+                "stddev": 0.00013254803952419633,
+                "rounds": 2222,
+                "median": 0.0005553769997277413,
+                "iqr": 9.209000018017832e-05,
+                "q1": 0.0005151829991518753,
+                "q3": 0.0006072729993320536,
+                "iqr_outliers": 192,
+                "stddev_outliers": 241,
+                "outliers": "241;192",
+                "ld15iqr": 0.0004505239994614385,
+                "hd15iqr": 0.0007451370001945179,
+                "ops": 1697.1842571771115,
+                "total": 1.309227322020888,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_req_creds[q100]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_req_creds[q100]",
+            "params": {
+                "batch_size": 100
+            },
+            "param": "q100",
+            "extra_info": {
+                "scheme": "saltbc_plus",
+                "batch_size": 100,
+                "peak_memory_bytes": 132320,
+                "retained_memory_bytes": 132152
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0009057890001713531,
+                "max": 0.0024260189984488534,
+                "mean": 0.0011589595530065392,
+                "stddev": 0.00025670711095373893,
+                "rounds": 1103,
+                "median": 0.0010762780002551153,
+                "iqr": 0.00020228425000823336,
+                "q1": 0.0010038417494797613,
+                "q3": 0.0012061259994879947,
+                "iqr_outliers": 107,
+                "stddev_outliers": 142,
+                "outliers": "142;107",
+                "ld15iqr": 0.0009057890001713531,
+                "hd15iqr": 0.0015084799997566734,
+                "ops": 862.842881277288,
+                "total": 1.2783323869662127,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q1-sdjwtbc_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q1-sdjwtbc_ecdsa]",
+            "params": {
+                "batch_size": 1,
+                "scheme": "sdjwtbc_ecdsa"
+            },
+            "param": "q1-sdjwtbc_ecdsa",
+            "extra_info": {
+                "scheme": "sdjwtbc_ecdsa",
+                "batch_size": 1,
+                "peak_memory_bytes": 13158,
+                "retained_memory_bytes": 11808
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0001333759992121486,
+                "max": 0.0008468859996355604,
+                "mean": 0.00016655548516133188,
+                "stddev": 4.986544470572964e-05,
+                "rounds": 7441,
+                "median": 0.00015124099991226103,
+                "iqr": 2.7979250262433197e-05,
+                "q1": 0.00014047900003788527,
+                "q3": 0.00016845825030031847,
+                "iqr_outliers": 715,
+                "stddev_outliers": 675,
+                "outliers": "675;715",
+                "ld15iqr": 0.0001333759992121486,
+                "hd15iqr": 0.0002103159986290848,
+                "ops": 6004.00520602106,
+                "total": 1.2393393650854705,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q1-saltbc_plus_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q1-saltbc_plus_ecdsa]",
+            "params": {
+                "batch_size": 1,
+                "scheme": "saltbc_plus_ecdsa"
+            },
+            "param": "q1-saltbc_plus_ecdsa",
+            "extra_info": {
+                "scheme": "saltbc_plus_ecdsa",
+                "batch_size": 1,
+                "peak_memory_bytes": 12614,
+                "retained_memory_bytes": 10549
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.00012815199988835957,
+                "max": 0.0008092170010058908,
+                "mean": 0.00015568801248135283,
+                "stddev": 4.515185101217542e-05,
+                "rounds": 7767,
+                "median": 0.00014337399989017285,
+                "iqr": 2.224249828941538e-05,
+                "q1": 0.00013399250155998743,
+                "q3": 0.0001562349998494028,
+                "iqr_outliers": 732,
+                "stddev_outliers": 631,
+                "outliers": "631;732",
+                "ld15iqr": 0.00012815199988835957,
+                "hd15iqr": 0.00018954599909193348,
+                "ops": 6423.102100553648,
+                "total": 1.2092287929426675,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q1-saltbc_plus_rsa2048]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q1-saltbc_plus_rsa2048]",
+            "params": {
+                "batch_size": 1,
+                "scheme": "saltbc_plus_rsa2048"
+            },
+            "param": "q1-saltbc_plus_rsa2048",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa2048",
+                "batch_size": 1,
+                "peak_memory_bytes": 11560,
+                "retained_memory_bytes": 6435
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.005820730000777985,
+                "max": 0.009282651999455993,
+                "mean": 0.0064639401801519685,
+                "stddev": 0.0005903236446206089,
+                "rounds": 172,
+                "median": 0.006257533000280091,
+                "iqr": 0.0004500329996517394,
+                "q1": 0.006103119500039611,
+                "q3": 0.00655315249969135,
+                "iqr_outliers": 23,
+                "stddev_outliers": 32,
+                "outliers": "32;23",
+                "ld15iqr": 0.005820730000777985,
+                "hd15iqr": 0.007219274000817677,
+                "ops": 154.70440197924137,
+                "total": 1.1117977109861386,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q1-saltbc_plus_rsa3072]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q1-saltbc_plus_rsa3072]",
+            "params": {
+                "batch_size": 1,
+                "scheme": "saltbc_plus_rsa3072"
+            },
+            "param": "q1-saltbc_plus_rsa3072",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa3072",
+                "batch_size": 1,
+                "peak_memory_bytes": 13392,
+                "retained_memory_bytes": 6775
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.017976211000132025,
+                "max": 0.02312292900023749,
+                "mean": 0.01917490294655571,
+                "stddev": 0.001195751206982396,
+                "rounds": 56,
+                "median": 0.018749799000943312,
+                "iqr": 0.0012010189993816311,
+                "q1": 0.018360318999839365,
+                "q3": 0.019561337999220996,
+                "iqr_outliers": 4,
+                "stddev_outliers": 8,
+                "outliers": "8;4",
+                "ld15iqr": 0.017976211000132025,
+                "hd15iqr": 0.021332459999030107,
+                "ops": 52.1515025545214,
+                "total": 1.0737945650071197,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q10-sdjwtbc_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q10-sdjwtbc_ecdsa]",
+            "params": {
+                "batch_size": 10,
+                "scheme": "sdjwtbc_ecdsa"
+            },
+            "param": "q10-sdjwtbc_ecdsa",
+            "extra_info": {
+                "scheme": "sdjwtbc_ecdsa",
+                "batch_size": 10,
+                "peak_memory_bytes": 92578,
+                "retained_memory_bytes": 91196
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0013570840001193574,
+                "max": 0.003091399999902933,
+                "mean": 0.001569320071820927,
+                "stddev": 0.0002217630951684327,
+                "rounds": 738,
+                "median": 0.0015055635003591306,
+                "iqr": 0.0002002179990086006,
+                "q1": 0.0014291320003394503,
+                "q3": 0.001629349999348051,
+                "iqr_outliers": 46,
+                "stddev_outliers": 91,
+                "outliers": "91;46",
+                "ld15iqr": 0.0013570840001193574,
+                "hd15iqr": 0.0019204469990654616,
+                "ops": 637.2186387953806,
+                "total": 1.1581582130038441,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q10-saltbc_plus_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q10-saltbc_plus_ecdsa]",
+            "params": {
+                "batch_size": 10,
+                "scheme": "saltbc_plus_ecdsa"
+            },
+            "param": "q10-saltbc_plus_ecdsa",
+            "extra_info": {
+                "scheme": "saltbc_plus_ecdsa",
+                "batch_size": 10,
+                "peak_memory_bytes": 84788,
+                "retained_memory_bytes": 82618
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0012953070017829305,
+                "max": 0.0025375709992658813,
+                "mean": 0.0014803747270104512,
+                "stddev": 0.00017124462090409672,
+                "rounds": 773,
+                "median": 0.001440982001440716,
+                "iqr": 0.00017170800038002199,
+                "q1": 0.001367126749300951,
+                "q3": 0.0015388347496809729,
+                "iqr_outliers": 39,
+                "stddev_outliers": 166,
+                "outliers": "166;39",
+                "ld15iqr": 0.0012953070017829305,
+                "hd15iqr": 0.0017912290004460374,
+                "ops": 675.5046420033487,
+                "total": 1.1443296639790788,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q10-saltbc_plus_rsa2048]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q10-saltbc_plus_rsa2048]",
+            "params": {
+                "batch_size": 10,
+                "scheme": "saltbc_plus_rsa2048"
+            },
+            "param": "q10-saltbc_plus_rsa2048",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa2048",
+                "batch_size": 10,
+                "peak_memory_bytes": 57075,
+                "retained_memory_bytes": 51846
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.06069071400088433,
+                "max": 0.06841179500042927,
+                "mean": 0.06368511176504613,
+                "stddev": 0.0021570200336371347,
+                "rounds": 17,
+                "median": 0.06330519699986326,
+                "iqr": 0.0025929707508112187,
+                "q1": 0.061955659249633754,
+                "q3": 0.06454863000044497,
+                "iqr_outliers": 0,
+                "stddev_outliers": 5,
+                "outliers": "5;0",
+                "ld15iqr": 0.06069071400088433,
+                "hd15iqr": 0.06841179500042927,
+                "ops": 15.702257125484936,
+                "total": 1.0826469000057841,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q10-saltbc_plus_rsa3072]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q10-saltbc_plus_rsa3072]",
+            "params": {
+                "batch_size": 10,
+                "scheme": "saltbc_plus_rsa3072"
+            },
+            "param": "q10-saltbc_plus_rsa3072",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa3072",
+                "batch_size": 10,
+                "peak_memory_bytes": 61967,
+                "retained_memory_bytes": 55246
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.18393657600063307,
+                "max": 0.20855491099973733,
+                "mean": 0.19148189920033473,
+                "stddev": 0.00706085450341154,
+                "rounds": 10,
+                "median": 0.18893467250018148,
+                "iqr": 0.004826406000574934,
+                "q1": 0.18746504000046116,
+                "q3": 0.1922914460010361,
+                "iqr_outliers": 1,
+                "stddev_outliers": 2,
+                "outliers": "2;1",
+                "ld15iqr": 0.18393657600063307,
+                "hd15iqr": 0.19775130100060778,
+                "ops": 5.222425744554407,
+                "total": 1.9148189920033474,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q50-sdjwtbc_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q50-sdjwtbc_ecdsa]",
+            "params": {
+                "batch_size": 50,
+                "scheme": "sdjwtbc_ecdsa"
+            },
+            "param": "q50-sdjwtbc_ecdsa",
+            "extra_info": {
+                "scheme": "sdjwtbc_ecdsa",
+                "batch_size": 50,
+                "peak_memory_bytes": 225343,
+                "retained_memory_bytes": 214696
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.006998480001129792,
+                "max": 0.013636150999445817,
+                "mean": 0.007994831270833756,
+                "stddev": 0.0011380350713466447,
+                "rounds": 144,
+                "median": 0.007707824500357674,
+                "iqr": 0.0006683854999209871,
+                "q1": 0.007419948500682949,
+                "q3": 0.008088334000603936,
+                "iqr_outliers": 12,
+                "stddev_outliers": 12,
+                "outliers": "12;12",
+                "ld15iqr": 0.006998480001129792,
+                "hd15iqr": 0.009089215998756117,
+                "ops": 125.08081360617798,
+                "total": 1.1512557030000607,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q50-saltbc_plus_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q50-saltbc_plus_ecdsa]",
+            "params": {
+                "batch_size": 50,
+                "scheme": "saltbc_plus_ecdsa"
+            },
+            "param": "q50-saltbc_plus_ecdsa",
+            "extra_info": {
+                "scheme": "saltbc_plus_ecdsa",
+                "batch_size": 50,
+                "peak_memory_bytes": 182787,
+                "retained_memory_bytes": 180112
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.006600882999919122,
+                "max": 0.00939748599921586,
+                "mean": 0.007332493260037154,
+                "stddev": 0.0005164122429549465,
+                "rounds": 150,
+                "median": 0.00721563699971739,
+                "iqr": 0.000522682999871904,
+                "q1": 0.0069636320004065055,
+                "q3": 0.00748631500027841,
+                "iqr_outliers": 10,
+                "stddev_outliers": 33,
+                "outliers": "33;10",
+                "ld15iqr": 0.006600882999919122,
+                "hd15iqr": 0.008244933000241872,
+                "ops": 136.37925935099094,
+                "total": 1.099873989005573,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q50-saltbc_plus_rsa2048]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q50-saltbc_plus_rsa2048]",
+            "params": {
+                "batch_size": 50,
+                "scheme": "saltbc_plus_rsa2048"
+            },
+            "param": "q50-saltbc_plus_rsa2048",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa2048",
+                "batch_size": 50,
+                "peak_memory_bytes": 249013,
+                "retained_memory_bytes": 44758
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.31023380999977235,
+                "max": 0.35677124300127616,
+                "mean": 0.3235234362997289,
+                "stddev": 0.014306948808838515,
+                "rounds": 10,
+                "median": 0.31772600149906793,
+                "iqr": 0.0114578699995036,
+                "q1": 0.3152382669995859,
+                "q3": 0.3266961369990895,
+                "iqr_outliers": 1,
+                "stddev_outliers": 2,
+                "outliers": "2;1",
+                "ld15iqr": 0.31023380999977235,
+                "hd15iqr": 0.3386912690002646,
+                "ops": 3.090966179876836,
+                "total": 3.2352343629972893,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q50-saltbc_plus_rsa3072]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q50-saltbc_plus_rsa3072]",
+            "params": {
+                "batch_size": 50,
+                "scheme": "saltbc_plus_rsa3072"
+            },
+            "param": "q50-saltbc_plus_rsa3072",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa3072",
+                "batch_size": 50,
+                "peak_memory_bytes": 266825,
+                "retained_memory_bytes": 53598
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.9317103890007274,
+                "max": 0.9750168049995409,
+                "mean": 0.9444220478002535,
+                "stddev": 0.017389228905120988,
+                "rounds": 5,
+                "median": 0.9392931129987119,
+                "iqr": 0.013019728499330085,
+                "q1": 0.9353647595012262,
+                "q3": 0.9483844880005563,
+                "iqr_outliers": 1,
+                "stddev_outliers": 1,
+                "outliers": "1;1",
+                "ld15iqr": 0.9317103890007274,
+                "hd15iqr": 0.9395070490008948,
+                "ops": 1.0588486390477632,
+                "total": 4.7221102390012675,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q100-sdjwtbc_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q100-sdjwtbc_ecdsa]",
+            "params": {
+                "batch_size": 100,
+                "scheme": "sdjwtbc_ecdsa"
+            },
+            "param": "q100-sdjwtbc_ecdsa",
+            "extra_info": {
+                "scheme": "sdjwtbc_ecdsa",
+                "batch_size": 100,
+                "peak_memory_bytes": 387173,
+                "retained_memory_bytes": 279106
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.014064306000364013,
+                "max": 0.017862448999949265,
+                "mean": 0.014907846971690444,
+                "stddev": 0.0006623934233290084,
+                "rounds": 71,
+                "median": 0.014723832999152364,
+                "iqr": 0.00044601350055017974,
+                "q1": 0.01453527499916163,
+                "q3": 0.014981288499711809,
+                "iqr_outliers": 6,
+                "stddev_outliers": 9,
+                "outliers": "9;6",
+                "ld15iqr": 0.014064306000364013,
+                "hd15iqr": 0.01555780099988624,
+                "ops": 67.07876743697263,
+                "total": 1.0584571349900216,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q100-saltbc_plus_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q100-saltbc_plus_ecdsa]",
+            "params": {
+                "batch_size": 100,
+                "scheme": "saltbc_plus_ecdsa"
+            },
+            "param": "q100-saltbc_plus_ecdsa",
+            "extra_info": {
+                "scheme": "saltbc_plus_ecdsa",
+                "batch_size": 100,
+                "peak_memory_bytes": 269597,
+                "retained_memory_bytes": 207200
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.013602932000139845,
+                "max": 0.021848055999726057,
+                "mean": 0.014962604438202505,
+                "stddev": 0.0013989639286331181,
+                "rounds": 73,
+                "median": 0.014504069000395248,
+                "iqr": 0.0012090664995412226,
+                "q1": 0.014108359749570809,
+                "q3": 0.015317426249112032,
+                "iqr_outliers": 7,
+                "stddev_outliers": 8,
+                "outliers": "8;7",
+                "ld15iqr": 0.013602932000139845,
+                "hd15iqr": 0.016630594998787274,
+                "ops": 66.83328454816336,
+                "total": 1.0922701239887829,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q100-saltbc_plus_rsa2048]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q100-saltbc_plus_rsa2048]",
+            "params": {
+                "batch_size": 100,
+                "scheme": "saltbc_plus_rsa2048"
+            },
+            "param": "q100-saltbc_plus_rsa2048",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa2048",
+                "batch_size": 100,
+                "peak_memory_bytes": 288385,
+                "retained_memory_bytes": 282436
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.6174293150015728,
+                "max": 0.6438394500000868,
+                "mean": 0.6256197255999723,
+                "stddev": 0.010803621460552837,
+                "rounds": 5,
+                "median": 0.6228249809992121,
+                "iqr": 0.012773686748460022,
+                "q1": 0.6177735830005986,
+                "q3": 0.6305472697490586,
+                "iqr_outliers": 0,
+                "stddev_outliers": 1,
+                "outliers": "1;0",
+                "ld15iqr": 0.6174293150015728,
+                "hd15iqr": 0.6438394500000868,
+                "ops": 1.5984150740148022,
+                "total": 3.1280986279998615,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_issue[q100-saltbc_plus_rsa3072]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_issue[q100-saltbc_plus_rsa3072]",
+            "params": {
+                "batch_size": 100,
+                "scheme": "saltbc_plus_rsa3072"
+            },
+            "param": "q100-saltbc_plus_rsa3072",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa3072",
+                "batch_size": 100,
+                "peak_memory_bytes": 315717,
+                "retained_memory_bytes": 308276
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 1.8854557229988131,
+                "max": 1.9055504919997475,
+                "mean": 1.8974428493998858,
+                "stddev": 0.007814563383305165,
+                "rounds": 5,
+                "median": 1.9000447710004664,
+                "iqr": 0.010561360001702269,
+                "q1": 1.8921563197491196,
+                "q3": 1.9027176797508218,
+                "iqr_outliers": 0,
+                "stddev_outliers": 2,
+                "outliers": "2;0",
+                "ld15iqr": 1.8854557229988131,
+                "hd15iqr": 1.9055504919997475,
+                "ops": 0.5270250960740531,
+                "total": 9.487214246999429,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q1-sdjwtbc_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q1-sdjwtbc_ecdsa]",
+            "params": {
+                "batch_size": 1,
+                "scheme": "sdjwtbc_ecdsa"
+            },
+            "param": "q1-sdjwtbc_ecdsa",
+            "extra_info": {
+                "scheme": "sdjwtbc_ecdsa",
+                "batch_size": 1,
+                "peak_memory_bytes": 14364,
+                "retained_memory_bytes": 4946
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.00015162800082180183,
+                "max": 0.0005496840003615944,
+                "mean": 0.00016472927068355642,
+                "stddev": 2.394665918210346e-05,
+                "rounds": 6624,
+                "median": 0.0001571200000398676,
+                "iqr": 1.4954001926525962e-05,
+                "q1": 0.00015356799940491328,
+                "q3": 0.00016852200133143924,
+                "iqr_outliers": 334,
+                "stddev_outliers": 398,
+                "outliers": "398;334",
+                "ld15iqr": 0.00015162800082180183,
+                "hd15iqr": 0.00019094100025540683,
+                "ops": 6070.56654746558,
+                "total": 1.0911666890078777,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q1-saltbc_plus_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q1-saltbc_plus_ecdsa]",
+            "params": {
+                "batch_size": 1,
+                "scheme": "saltbc_plus_ecdsa"
+            },
+            "param": "q1-saltbc_plus_ecdsa",
+            "extra_info": {
+                "scheme": "saltbc_plus_ecdsa",
+                "batch_size": 1,
+                "peak_memory_bytes": 13686,
+                "retained_memory_bytes": 5583
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0001600340001459699,
+                "max": 0.0005464280002343003,
+                "mean": 0.00017294959949527917,
+                "stddev": 1.9775894345411425e-05,
+                "rounds": 6237,
+                "median": 0.00016617600158497225,
+                "iqr": 1.579000127094332e-05,
+                "q1": 0.00016242499987129122,
+                "q3": 0.00017821500114223454,
+                "iqr_outliers": 207,
+                "stddev_outliers": 463,
+                "outliers": "463;207",
+                "ld15iqr": 0.0001600340001459699,
+                "hd15iqr": 0.00020189600036246702,
+                "ops": 5782.031313852774,
+                "total": 1.0786866520520562,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q1-saltbc_plus_rsa2048]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q1-saltbc_plus_rsa2048]",
+            "params": {
+                "batch_size": 1,
+                "scheme": "saltbc_plus_rsa2048"
+            },
+            "param": "q1-saltbc_plus_rsa2048",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa2048",
+                "batch_size": 1,
+                "peak_memory_bytes": 11385,
+                "retained_memory_bytes": 3623
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.00017692599976726342,
+                "max": 0.0005274710001685889,
+                "mean": 0.00019039997115106652,
+                "stddev": 2.0048559632118487e-05,
+                "rounds": 5651,
+                "median": 0.00018385200019110925,
+                "iqr": 1.8272249235451454e-05,
+                "q1": 0.00017907450046550366,
+                "q3": 0.00019734674970095512,
+                "iqr_outliers": 122,
+                "stddev_outliers": 413,
+                "outliers": "413;122",
+                "ld15iqr": 0.00017692599976726342,
+                "hd15iqr": 0.0002247419997729594,
+                "ops": 5252.101636121484,
+                "total": 1.075950236974677,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q1-saltbc_plus_rsa3072]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q1-saltbc_plus_rsa3072]",
+            "params": {
+                "batch_size": 1,
+                "scheme": "saltbc_plus_rsa3072"
+            },
+            "param": "q1-saltbc_plus_rsa3072",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa3072",
+                "batch_size": 1,
+                "peak_memory_bytes": 13537,
+                "retained_memory_bytes": 3793
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0003250940008001635,
+                "max": 0.0008001620008144528,
+                "mean": 0.00034767398571612873,
+                "stddev": 3.49675752644577e-05,
+                "rounds": 3078,
+                "median": 0.0003362660008860985,
+                "iqr": 2.687900087039452e-05,
+                "q1": 0.00032871199982764665,
+                "q3": 0.00035559100069804117,
+                "iqr_outliers": 131,
+                "stddev_outliers": 234,
+                "outliers": "234;131",
+                "ld15iqr": 0.0003250940008001635,
+                "hd15iqr": 0.000395709001168143,
+                "ops": 2876.257761823132,
+                "total": 1.0701405280342442,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q10-sdjwtbc_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q10-sdjwtbc_ecdsa]",
+            "params": {
+                "batch_size": 10,
+                "scheme": "sdjwtbc_ecdsa"
+            },
+            "param": "q10-sdjwtbc_ecdsa",
+            "extra_info": {
+                "scheme": "sdjwtbc_ecdsa",
+                "batch_size": 10,
+                "peak_memory_bytes": 30298,
+                "retained_memory_bytes": 20724
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.001514501998826745,
+                "max": 0.0032024189986259444,
+                "mean": 0.0016337847942043903,
+                "stddev": 0.00013515136678467175,
+                "rounds": 661,
+                "median": 0.0016090520002762787,
+                "iqr": 0.00015077475018188125,
+                "q1": 0.0015371407489510602,
+                "q3": 0.0016879154991329415,
+                "iqr_outliers": 20,
+                "stddev_outliers": 60,
+                "outliers": "60;20",
+                "ld15iqr": 0.001514501998826745,
+                "hd15iqr": 0.001893967999421875,
+                "ops": 612.0757174062043,
+                "total": 1.079931748969102,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q10-saltbc_plus_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q10-saltbc_plus_ecdsa]",
+            "params": {
+                "batch_size": 10,
+                "scheme": "saltbc_plus_ecdsa"
+            },
+            "param": "q10-saltbc_plus_ecdsa",
+            "extra_info": {
+                "scheme": "saltbc_plus_ecdsa",
+                "batch_size": 10,
+                "peak_memory_bytes": 34205,
+                "retained_memory_bytes": 25830
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.001606751000508666,
+                "max": 0.0026133690007554833,
+                "mean": 0.0017401671203438062,
+                "stddev": 0.00014708132561861326,
+                "rounds": 623,
+                "median": 0.0016982480010483414,
+                "iqr": 0.00016186699940590188,
+                "q1": 0.0016297910001412674,
+                "q3": 0.0017916579995471693,
+                "iqr_outliers": 32,
+                "stddev_outliers": 70,
+                "outliers": "70;32",
+                "ld15iqr": 0.001606751000508666,
+                "hd15iqr": 0.0020295169997552875,
+                "ops": 574.6574500283796,
+                "total": 1.0841241159741912,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q10-saltbc_plus_rsa2048]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q10-saltbc_plus_rsa2048]",
+            "params": {
+                "batch_size": 10,
+                "scheme": "saltbc_plus_rsa2048"
+            },
+            "param": "q10-saltbc_plus_rsa2048",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa2048",
+                "batch_size": 10,
+                "peak_memory_bytes": 24800,
+                "retained_memory_bytes": 16670
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0017764220010576537,
+                "max": 0.003370284999618889,
+                "mean": 0.0018913221634295758,
+                "stddev": 0.0001514631916140773,
+                "rounds": 563,
+                "median": 0.0018457189999026014,
+                "iqr": 0.00014539374978994601,
+                "q1": 0.0017936940002982737,
+                "q3": 0.0019390877500882198,
+                "iqr_outliers": 21,
+                "stddev_outliers": 53,
+                "outliers": "53;21",
+                "ld15iqr": 0.0017764220010576537,
+                "hd15iqr": 0.0021557729996857233,
+                "ops": 528.7306516763268,
+                "total": 1.0648143780108512,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q10-saltbc_plus_rsa3072]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q10-saltbc_plus_rsa3072]",
+            "params": {
+                "batch_size": 10,
+                "scheme": "saltbc_plus_rsa3072"
+            },
+            "param": "q10-saltbc_plus_rsa3072",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa3072",
+                "batch_size": 10,
+                "peak_memory_bytes": 28482,
+                "retained_memory_bytes": 18370
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.003252032000091276,
+                "max": 0.005175836999114836,
+                "mean": 0.0035268867044720396,
+                "stddev": 0.00030826540984447574,
+                "rounds": 308,
+                "median": 0.0034579879993543727,
+                "iqr": 0.0002790690004985663,
+                "q1": 0.003323255000395875,
+                "q3": 0.0036023240008944413,
+                "iqr_outliers": 23,
+                "stddev_outliers": 31,
+                "outliers": "31;23",
+                "ld15iqr": 0.003252032000091276,
+                "hd15iqr": 0.003998344000137877,
+                "ops": 283.5361846843606,
+                "total": 1.0862811049773882,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q50-sdjwtbc_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q50-sdjwtbc_ecdsa]",
+            "params": {
+                "batch_size": 50,
+                "scheme": "sdjwtbc_ecdsa"
+            },
+            "param": "q50-sdjwtbc_ecdsa",
+            "extra_info": {
+                "scheme": "sdjwtbc_ecdsa",
+                "batch_size": 50,
+                "peak_memory_bytes": 97110,
+                "retained_memory_bytes": 87048
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0075968189994455315,
+                "max": 0.011947625000175321,
+                "mean": 0.008361293522725508,
+                "stddev": 0.0007770645592934076,
+                "rounds": 132,
+                "median": 0.00817217949861515,
+                "iqr": 0.0006251955001062015,
+                "q1": 0.007887597000262758,
+                "q3": 0.00851279250036896,
+                "iqr_outliers": 11,
+                "stddev_outliers": 12,
+                "outliers": "12;11",
+                "ld15iqr": 0.0075968189994455315,
+                "hd15iqr": 0.009390102999532246,
+                "ops": 119.59871965767717,
+                "total": 1.103690744999767,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q50-saltbc_plus_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q50-saltbc_plus_ecdsa]",
+            "params": {
+                "batch_size": 50,
+                "scheme": "saltbc_plus_ecdsa"
+            },
+            "param": "q50-saltbc_plus_ecdsa",
+            "extra_info": {
+                "scheme": "saltbc_plus_ecdsa",
+                "batch_size": 50,
+                "peak_memory_bytes": 122197,
+                "retained_memory_bytes": 113130
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.008074451001448324,
+                "max": 0.01064686900099332,
+                "mean": 0.008649005411503059,
+                "stddev": 0.0004311334832981255,
+                "rounds": 124,
+                "median": 0.008520780500475666,
+                "iqr": 0.0004164965002928511,
+                "q1": 0.008374243499929435,
+                "q3": 0.008790740000222286,
+                "iqr_outliers": 7,
+                "stddev_outliers": 29,
+                "outliers": "29;7",
+                "ld15iqr": 0.008074451001448324,
+                "hd15iqr": 0.00938297200082161,
+                "ops": 115.62023058397138,
+                "total": 1.0724766710263793,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q50-saltbc_plus_rsa2048]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q50-saltbc_plus_rsa2048]",
+            "params": {
+                "batch_size": 50,
+                "scheme": "saltbc_plus_rsa2048"
+            },
+            "param": "q50-saltbc_plus_rsa2048",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa2048",
+                "batch_size": 50,
+                "peak_memory_bytes": 83288,
+                "retained_memory_bytes": 74518
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.008981478000350762,
+                "max": 0.011503704999995534,
+                "mean": 0.009500803562478463,
+                "stddev": 0.00045610404503541434,
+                "rounds": 112,
+                "median": 0.009350556500066887,
+                "iqr": 0.0003839290011455887,
+                "q1": 0.009226870499333018,
+                "q3": 0.009610799500478606,
+                "iqr_outliers": 9,
+                "stddev_outliers": 22,
+                "outliers": "22;9",
+                "ld15iqr": 0.008981478000350762,
+                "hd15iqr": 0.010171889000048395,
+                "ops": 105.25425490842706,
+                "total": 1.0640899989975878,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q50-saltbc_plus_rsa3072]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q50-saltbc_plus_rsa3072]",
+            "params": {
+                "batch_size": 50,
+                "scheme": "saltbc_plus_rsa3072"
+            },
+            "param": "q50-saltbc_plus_rsa3072",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa3072",
+                "batch_size": 50,
+                "peak_memory_bytes": 93770,
+                "retained_memory_bytes": 83018
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.016652524000164703,
+                "max": 0.01949306099959358,
+                "mean": 0.017339537426196927,
+                "stddev": 0.0005483231985639145,
+                "rounds": 61,
+                "median": 0.017255020000447985,
+                "iqr": 0.0006483400002252893,
+                "q1": 0.016925419249673723,
+                "q3": 0.017573759249899013,
+                "iqr_outliers": 2,
+                "stddev_outliers": 12,
+                "outliers": "12;2",
+                "ld15iqr": 0.016652524000164703,
+                "hd15iqr": 0.018441226000504685,
+                "ops": 57.67166536341273,
+                "total": 1.0577117829980125,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q100-sdjwtbc_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q100-sdjwtbc_ecdsa]",
+            "params": {
+                "batch_size": 100,
+                "scheme": "sdjwtbc_ecdsa"
+            },
+            "param": "q100-sdjwtbc_ecdsa",
+            "extra_info": {
+                "scheme": "sdjwtbc_ecdsa",
+                "batch_size": 100,
+                "peak_memory_bytes": 177978,
+                "retained_memory_bytes": 167516
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.015393882000353187,
+                "max": 0.021086256001581205,
+                "mean": 0.01658381761550957,
+                "stddev": 0.0011835151490423097,
+                "rounds": 65,
+                "median": 0.016225260000283015,
+                "iqr": 0.0008662757527417853,
+                "q1": 0.01597899349872023,
+                "q3": 0.016845269251462014,
+                "iqr_outliers": 4,
+                "stddev_outliers": 6,
+                "outliers": "6;4",
+                "ld15iqr": 0.015393882000353187,
+                "hd15iqr": 0.018136986000172328,
+                "ops": 60.29974660748662,
+                "total": 1.077948145008122,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q100-saltbc_plus_ecdsa]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q100-saltbc_plus_ecdsa]",
+            "params": {
+                "batch_size": 100,
+                "scheme": "saltbc_plus_ecdsa"
+            },
+            "param": "q100-saltbc_plus_ecdsa",
+            "extra_info": {
+                "scheme": "saltbc_plus_ecdsa",
+                "batch_size": 100,
+                "peak_memory_bytes": 231451,
+                "retained_memory_bytes": 221416
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.016448147000119206,
+                "max": 0.019132763000015984,
+                "mean": 0.017091739360843287,
+                "stddev": 0.0006569347552381252,
+                "rounds": 61,
+                "median": 0.016847905000759056,
+                "iqr": 0.0006111797488301818,
+                "q1": 0.016691290751168708,
+                "q3": 0.01730247049999889,
+                "iqr_outliers": 6,
+                "stddev_outliers": 8,
+                "outliers": "8;6",
+                "ld15iqr": 0.016448147000119206,
+                "hd15iqr": 0.01792512200154306,
+                "ops": 58.507796011152195,
+                "total": 1.0425961010114406,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q100-saltbc_plus_rsa2048]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q100-saltbc_plus_rsa2048]",
+            "params": {
+                "batch_size": 100,
+                "scheme": "saltbc_plus_rsa2048"
+            },
+            "param": "q100-saltbc_plus_rsa2048",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa2048",
+                "batch_size": 100,
+                "peak_memory_bytes": 156486,
+                "retained_memory_bytes": 146916
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.0181707430001552,
+                "max": 0.021987715999784996,
+                "mean": 0.019105775071563715,
+                "stddev": 0.0008277851770222374,
+                "rounds": 56,
+                "median": 0.018841200000679237,
+                "iqr": 0.0010257240010105306,
+                "q1": 0.018472623999514326,
+                "q3": 0.019498348000524857,
+                "iqr_outliers": 2,
+                "stddev_outliers": 13,
+                "outliers": "13;2",
+                "ld15iqr": 0.0181707430001552,
+                "hd15iqr": 0.020677080001405557,
+                "ops": 52.34019537309223,
+                "total": 1.069923404007568,
+                "iterations": 1
+            }
+        },
+        {
+            "group": null,
+            "name": "test_benchmark_batch_fin_creds[q100-saltbc_plus_rsa3072]",
+            "fullname": "tests/test_benchmark_batch_issuance.py::test_benchmark_batch_fin_creds[q100-saltbc_plus_rsa3072]",
+            "params": {
+                "batch_size": 100,
+                "scheme": "saltbc_plus_rsa3072"
+            },
+            "param": "q100-saltbc_plus_rsa3072",
+            "extra_info": {
+                "scheme": "saltbc_plus_rsa3072",
+                "batch_size": 100,
+                "peak_memory_bytes": 175468,
+                "retained_memory_bytes": 163916
+            },
+            "options": {
+                "disable_gc": false,
+                "timer": "perf_counter",
+                "min_rounds": 5,
+                "max_time": 1.0,
+                "min_time": 5e-06,
+                "precision": null,
+                "confidence": null,
+                "warmup": 100000
+            },
+            "stats": {
+                "min": 0.03354037399913068,
+                "max": 0.045341655999436625,
+                "mean": 0.03545594466662199,
+                "stddev": 0.0022426061064018256,
+                "rounds": 30,
+                "median": 0.03484929049955099,
+                "iqr": 0.0017301749994658167,
+                "q1": 0.03427654600091046,
+                "q3": 0.036006721000376274,
+                "iqr_outliers": 1,
+                "stddev_outliers": 2,
+                "outliers": "2;1",
+                "ld15iqr": 0.03354037399913068,
+                "hd15iqr": 0.038530817999344436,
+                "ops": 28.204015134911742,
+                "total": 1.0636783399986598,
+                "iterations": 1
+            }
+        }
+    ],
+    "datetime": "2026-12-07T11:20:05.081071+00:00",
+    "version": "5.3.1"
+}
