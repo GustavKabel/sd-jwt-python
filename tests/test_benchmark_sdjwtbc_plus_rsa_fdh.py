@@ -3,23 +3,23 @@ import pytest
 from sd_jwt.common import SDObj
 from sd_jwt.holder import SDJWTHolder
 from sd_jwt.rsa_fdh import RSAFDHPrivateKey, b64url_encode, rsa_fdh_sign
-from sd_jwt.saltbc_plus import _canonical_json
-from sd_jwt.saltbc_plus_rsa_fdh import (
+from sd_jwt.sdjwtbc_plus import _canonical_json
+from sd_jwt.sdjwtbc_plus_rsa_fdh import (
     RSA_FDH_SIGN_ALG,
-    SaltBCPlusRSAFDHIssuer,
-    SaltBCPlusRSAFDHUser,
-    SaltBCPlusRSAFDHVerifier,
+    SDJWTBCPlusRSAFDHIssuer,
+    SDJWTBCPlusRSAFDHUser,
+    SDJWTBCPlusRSAFDHVerifier,
 )
 
 """
 To run and save Phase 2 benchmarks (RSA-2048 legacy baseline & RSA-3072 128-bit security):
-    pytest tests/test_benchmark_saltbc_plus_rsa_fdh.py \
+    pytest tests/test_benchmark_sdjwtbc_plus_rsa_fdh.py \
       --benchmark-warmup=on \
       --benchmark-disable-gc \
       --benchmark-columns=mean,median,stddev,ops \
       --benchmark-group-by=func \
       --benchmark-sort=mean \
-      --benchmark-save=phase2_saltbc_plus_rsa_fdh
+      --benchmark-save=phase2_sdjwtbc_plus_rsa_fdh
 
     Benchmark note:
         KGen and MGF1-SHA256 execute in OpenSSL C
@@ -43,10 +43,10 @@ def _build_fixture(key_size: int) -> dict:
     issuer_key = RSAFDHPrivateKey.generate(key_size=key_size)
     issuer_public_key = issuer_key.public_key()
 
-    user_wallet = SaltBCPlusRSAFDHUser(sign_alg=RSA_FDH_SIGN_ALG)
+    user_wallet = SDJWTBCPlusRSAFDHUser(sign_alg=RSA_FDH_SIGN_ALG)
     user_state, req = user_wallet.req_creds(USER_CLAIMS, max_attributes=MAX_ATTRIBUTES)
 
-    issuer = SaltBCPlusRSAFDHIssuer(
+    issuer = SDJWTBCPlusRSAFDHIssuer(
         user_claims=USER_CLAIMS,
         req=req,
         issuer_keys=[issuer_key],
@@ -62,7 +62,7 @@ def _build_fixture(key_size: int) -> dict:
 
     protected_b64 = b64url_encode(
         _canonical_json(
-            {"alg": RSA_FDH_SIGN_ALG, "typ": SaltBCPlusRSAFDHIssuer.SD_JWT_HEADER}
+            {"alg": RSA_FDH_SIGN_ALG, "typ": SDJWTBCPlusRSAFDHIssuer.SD_JWT_HEADER}
         ).encode("utf-8")
     )
     payload_b64 = b64url_encode(_canonical_json(issuer.sd_jwt_payload).encode("utf-8"))
@@ -111,7 +111,7 @@ def test_benchmark_req_creds(benchmark, key_size):
 def test_benchmark_salt_and_hash(benchmark, key_size):
     # SaltedHash + Order: deterministic hashing on Issuer using user-supplied salts.
     fx = _FIXTURES[key_size]
-    base_issuer = SaltBCPlusRSAFDHIssuer(
+    base_issuer = SDJWTBCPlusRSAFDHIssuer(
         user_claims=USER_CLAIMS,
         req=fx["req"],
         issuer_keys=[fx["issuer_key"]],
@@ -144,7 +144,7 @@ def test_benchmark_issue(benchmark, key_size):
     fx = _FIXTURES[key_size]
 
     def issue_credential():
-        iss = SaltBCPlusRSAFDHIssuer(
+        iss = SDJWTBCPlusRSAFDHIssuer(
             user_claims=USER_CLAIMS,
             req=fx["req"],
             issuer_keys=[fx["issuer_key"]],
@@ -185,13 +185,13 @@ def test_benchmark_present(benchmark, key_size):
 
 @pytest.mark.parametrize("key_size", KEY_SIZES, ids=["rsa2048", "rsa3072"])
 def test_benchmark_verify(benchmark, key_size):
-    # VfPres: SaltBCPlusRSAFDHVerifier checks RSA-FDH SIG.Vf and disclosed attribute digest.
+    # VfPres: SDJWTBCPlusRSAFDHVerifier checks RSA-FDH SIG.Vf and disclosed attribute digest.
     fx = _FIXTURES[key_size]
     pk = fx["issuer_public_key"]
     presentation = fx["presentation"]
 
     def verify_presentation():
-        verifier = SaltBCPlusRSAFDHVerifier(
+        verifier = SDJWTBCPlusRSAFDHVerifier(
             presentation,
             cb_get_issuer_key=lambda iss, hdr: pk,
             expected_aud=None,

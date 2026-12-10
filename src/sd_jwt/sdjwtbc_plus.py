@@ -8,7 +8,7 @@ from sd_jwt.common import SD_DIGESTS_KEY, DIGEST_ALG_KEY, SDJWTCommon, SDObj
 from sd_jwt.disclosure import SDJWTDisclosure
 from sd_jwt.issuer import SDJWTIssuer
 
-class SaltBCPlusVerificationError(ValueError):
+class SDJWTBCPlusVerificationError(ValueError):
     """
     Error raised by FinCreds if FinCreds aborts, this could be because
     Issuer response does not match credential determined by the user 's state.
@@ -20,20 +20,20 @@ def _canonical_json(obj: Dict[str, Any]) -> str:
     return json.dumps(obj, sort_keys = True , separators=(',', ':'))
 
 def _validate_flat_claims(user_claims: Dict[Any, Any]) -> None:
-    # Like in the paper, we do not consider nested attributes, so all claims must be flat (thus this models more accurately saltBC)
+    # Like in the paper, we do not consider nested attributes, so all claims must be flat (thus this models more accurately sdjwtBC)
     if not isinstance(user_claims, dict):
         raise TypeError("user_claims must be a dictionary")
     for value in user_claims.values():
         if isinstance(value, SDObj):
             raise ValueError("SDObj must wrap claim names (keys) not values.")
         if isinstance(value, dict) and any(isinstance(k, SDObj) for k in value):
-            raise ValueError("Nested SDObj claims are out of scope in flat saltBC+")
+            raise ValueError("Nested SDObj claims are out of scope in flat sdjwtBC+")
         if isinstance(value, list) and any(isinstance(item, SDObj) for item in value):
-            raise ValueError("Selectively disclosable array elements out of scope in flat saltBC+")
+            raise ValueError("Selectively disclosable array elements out of scope in flat sdjwtBC+")
 
-class SaltBCPlusIssuer(SDJWTIssuer):
+class SDJWTBCPlusIssuer(SDJWTIssuer):
     """
-    Implementation of saltBC+ Issuer, as seen in Fig. 7 + SD-JWT safeguards from Section 8.2.
+    Implementation of sdjwtBC+ Issuer, as seen in Fig. 7 + SD-JWT safeguards from Section 8.2.
 
     Runs SaltedHash on attributes sent by the User, using the salts received in "req", thus no Issuer randomness.
     Applies alphanumeric ordering to H to form pl
@@ -51,14 +51,14 @@ class SaltBCPlusIssuer(SDJWTIssuer):
         extra_header_parameters: Optional[Dict[str, Any]] = None,
     ):
         if serialization_format != "compact":
-            raise ValueError("SaltBCPlusIssuer only supports compact serialization.")
+            raise ValueError("SDJWTBCPlusIssuer only supports compact serialization.")
         if holder_key is not None:
-            raise ValueError("Holder key binding is out of scope for saltBC+")
+            raise ValueError("Holder key binding is out of scope for sdjwtBC+")
         _validate_flat_claims(user_claims)
 
         keys_list = issuer_keys if isinstance(issuer_keys, list) else [issuer_keys]
         if len(keys_list) != 1:
-            raise ValueError("SaltBCPlusIssuer requires a single issuer signing key isk")
+            raise ValueError("SDJWTBCPlusIssuer requires a single issuer signing key isk")
 
         attr_salts: Dict[str, str] = req["attr_salts"]
         decoy_salts: List[str] = req["decoy_salts"]
@@ -145,12 +145,12 @@ class SaltBCPlusIssuer(SDJWTIssuer):
         self.rsp = self.signature_b64
 
     def _create_combined(self) -> None :
-        # saltBC+ issuer outputs rsp only, user builds cred in FinCreds.
+        # sdjwtBC+ issuer outputs rsp only, user builds cred in FinCreds.
         self.sd_jwt_issuance = None
 
-class SaltBCPlusUser(SDJWTCommon):
+class SDJWTBCPlusUser(SDJWTCommon):
     """
-    Implementation of saltBC+ User algorithms
+    Implementation of sdjwtBC+ User algorithms
     ReqCreds(ipk, A) -> (st, req) and FinCreds(st, rsp) -> cred
     """
 
@@ -203,7 +203,7 @@ class SaltBCPlusUser(SDJWTCommon):
             token.deserialize(compact_jws)
             token.verify(issuer_public_key, alg = self._sign_alg)
         except (JWException, ValueError) as exc:
-            raise SaltBCPlusVerificationError("FinCreds aborted: signature invalid for the expected payload") from exc
+            raise SDJWTBCPlusVerificationError("FinCreds aborted: signature invalid for the expected payload") from exc
 
     def fin_creds(
             self,
@@ -218,7 +218,7 @@ class SaltBCPlusUser(SDJWTCommon):
         Verifies SIG.Vf(ipk, pl, sigma) = 1 against rsp, aborts if any check fails
         """
         if not isinstance(rsp, str) or not rsp or "." in rsp or "~" in rsp:
-            raise SaltBCPlusVerificationError("FinCreds aborted: malformed signature response rsp")
+            raise SDJWTBCPlusVerificationError("FinCreds aborted: malformed signature response rsp")
 
         user_claims = state["user_claims"]
         attr_salts: Dict[str, str] = state["attr_salts"]

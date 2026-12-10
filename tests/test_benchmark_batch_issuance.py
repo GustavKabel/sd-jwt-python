@@ -5,9 +5,9 @@ Benchmarks the three batch-dependent algorithms from Burmeister et al.
 (Definition 3.1, Fig. 2, Fig. 5, Fig. 7) — ReqCreds, Issue, and FinCreds —
 across four scheme configurations while keeping existing q = 1 unit suites intact:
   - sdjwtbc_ecdsa       : baseline sdjwtBC (ECDSA P-256 / ES256)
-  - saltbc_plus_ecdsa   : Phase 1 saltBC+ (ECDSA P-256 / ES256)
-  - saltbc_plus_rsa2048 : Phase 2 saltBC+ (RSA-FDH 2048-bit)
-  - saltbc_plus_rsa3072 : Phase 2 saltBC+ (RSA-FDH 3072-bit, 128-bit parity)
+  - sdjwtbc_plus_ecdsa   : Phase 1 sdjwtBC+ (ECDSA P-256 / ES256)
+  - sdjwtbc_plus_rsa2048 : Phase 2 sdjwtBC+ (RSA-FDH 2048-bit)
+  - sdjwtbc_plus_rsa3072 : Phase 2 sdjwtBC+ (RSA-FDH 3072-bit, 128-bit parity)
 
 To run and save with GC disabled (matches existing unit benchmarks):
     pytest tests/test_benchmark_batch_issuance.py \
@@ -40,11 +40,11 @@ from jwcrypto import jwk
 from sd_jwt.common import SDObj
 from sd_jwt.issuer import SDJWTIssuer
 from sd_jwt.rsa_fdh import RSAFDHPrivateKey
-from sd_jwt.saltbc_plus import SaltBCPlusIssuer, SaltBCPlusUser
-from sd_jwt.saltbc_plus_rsa_fdh import (
+from sd_jwt.sdjwtbc_plus import SDJWTBCPlusIssuer, SDJWTBCPlusUser
+from sd_jwt.sdjwtbc_plus_rsa_fdh import (
     RSA_FDH_SIGN_ALG,
-    SaltBCPlusRSAFDHIssuer,
-    SaltBCPlusRSAFDHUser,
+    SDJWTBCPlusRSAFDHIssuer,
+    SDJWTBCPlusRSAFDHUser,
 )
 from sd_jwt.verifier import SDJWTVerifier
 
@@ -57,9 +57,9 @@ MAX_BATCH_SIZE = max(BATCH_SIZES)
 
 SCHEMES = [
     "sdjwtbc_ecdsa",
-    "saltbc_plus_ecdsa",
-    "saltbc_plus_rsa2048",
-    "saltbc_plus_rsa3072",
+    "sdjwtbc_plus_ecdsa",
+    "sdjwtbc_plus_rsa2048",
+    "sdjwtbc_plus_rsa3072",
 ]
 
 USER_CLAIMS = {
@@ -73,11 +73,11 @@ EXPECTED_VERIFIED_CLAIMS = {k.value: v for k, v in USER_CLAIMS.items()}
 
 # Calibrated pedantic rounds for slow pure-Python RSA-FDH Issue batches
 _SLOW_ISSUE_ROUNDS: Dict[Tuple[str, int], int] = {
-    ("saltbc_plus_rsa2048", 50): 10,
-    ("saltbc_plus_rsa2048", 100): 5,
-    ("saltbc_plus_rsa3072", 10): 10,
-    ("saltbc_plus_rsa3072", 50): 5,
-    ("saltbc_plus_rsa3072", 100): 5,
+    ("sdjwtbc_plus_rsa2048", 50): 10,
+    ("sdjwtbc_plus_rsa2048", 100): 5,
+    ("sdjwtbc_plus_rsa3072", 10): 10,
+    ("sdjwtbc_plus_rsa3072", 50): 5,
+    ("sdjwtbc_plus_rsa3072", 100): 5,
 }
 
 
@@ -104,7 +104,7 @@ class _SDJWTBCIssuer(SDJWTIssuer):
 
 
 def _batch_req_creds(
-    wallet: SaltBCPlusUser,
+    wallet: SDJWTBCPlusUser,
     batch_size: int,
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Fig. 7 ReqCreds(ipk, A) over i in [q]: sample q * n fresh salts."""
@@ -137,9 +137,9 @@ def _batch_issue(
 
     reqs = fx["reqs"][:batch_size]
     sk = fx["issuer_key"]
-    if scheme == "saltbc_plus_ecdsa":
+    if scheme == "sdjwtbc_plus_ecdsa":
         return [
-            SaltBCPlusIssuer(
+            SDJWTBCPlusIssuer(
                 user_claims=USER_CLAIMS,
                 req=req_i,
                 issuer_keys=[sk],
@@ -149,7 +149,7 @@ def _batch_issue(
         ]
 
     return [
-        SaltBCPlusRSAFDHIssuer(
+        SDJWTBCPlusRSAFDHIssuer(
             user_claims=USER_CLAIMS,
             req=req_i,
             issuer_keys=[sk],
@@ -203,15 +203,15 @@ def _build_scheme_fixture(scheme: str) -> Dict[str, Any]:
         fx["rsp"] = _batch_issue(scheme, fx, MAX_BATCH_SIZE)
         return fx
 
-    if scheme == "saltbc_plus_ecdsa":
+    if scheme == "sdjwtbc_plus_ecdsa":
         sk = jwk.JWK.generate(kty="EC", crv="P-256")
         pk = jwk.JWK(**sk.export(private_key=False, as_dict=True))
-        wallet: SaltBCPlusUser = SaltBCPlusUser(sign_alg="ES256")
-    elif scheme in ("saltbc_plus_rsa2048", "saltbc_plus_rsa3072"):
-        key_size = 2048 if scheme == "saltbc_plus_rsa2048" else 3072
+        wallet: SDJWTBCPlusUser = SDJWTBCPlusUser(sign_alg="ES256")
+    elif scheme in ("sdjwtbc_plus_rsa2048", "sdjwtbc_plus_rsa3072"):
+        key_size = 2048 if scheme == "sdjwtbc_plus_rsa2048" else 3072
         sk = RSAFDHPrivateKey.generate(key_size=key_size)
         pk = sk.public_key()
-        wallet = SaltBCPlusRSAFDHUser(sign_alg=RSA_FDH_SIGN_ALG)
+        wallet = SDJWTBCPlusRSAFDHUser(sign_alg=RSA_FDH_SIGN_ALG)
     else:
         raise ValueError(f"Unknown scheme: {scheme}")
 
@@ -267,10 +267,10 @@ def _get_scheme_fixture(
 @pytest.mark.parametrize("batch_size", BATCH_SIZES, ids=[f"q{q}" for q in BATCH_SIZES])
 def test_benchmark_batch_req_creds(benchmark, batch_size):
     """
-    ReqCreds(ipk, A) for saltBC+ across batch size q (q * n fresh salts).
+    ReqCreds(ipk, A) for sdjwtBC+ across batch size q (q * n fresh salts).
     Identical across ECDSA and RSA-FDH variants; sdjwtBC has no ReqCreds work.
     """
-    wallet = SaltBCPlusUser(sign_alg="ES256")
+    wallet = SDJWTBCPlusUser(sign_alg="ES256")
     fn = lambda: _batch_req_creds(wallet, batch_size)
 
     states, reqs = benchmark(fn)
@@ -279,7 +279,7 @@ def test_benchmark_batch_req_creds(benchmark, batch_size):
     assert len(reqs[0]["attr_salts"]) == len(USER_CLAIMS)
     assert len(reqs[0]["decoy_salts"]) == MAX_ATTRIBUTES - len(USER_CLAIMS)
 
-    _record_memory_metrics(benchmark, "saltbc_plus", batch_size, fn)
+    _record_memory_metrics(benchmark, "sdjwtbc_plus", batch_size, fn)
 
 
 @pytest.mark.parametrize("scheme", SCHEMES)
@@ -296,9 +296,9 @@ def test_benchmark_batch_issue(benchmark, batch_fixture_cache, scheme, batch_siz
         rsp = benchmark(fn)
 
     assert len(rsp) == batch_size
-    if scheme in ("saltbc_plus_rsa2048", "saltbc_plus_rsa3072"):
+    if scheme in ("sdjwtbc_plus_rsa2048", "sdjwtbc_plus_rsa3072"):
         assert rsp == fx["rsp"][:batch_size]
-    elif scheme == "saltbc_plus_ecdsa":
+    elif scheme == "sdjwtbc_plus_ecdsa":
         assert all(isinstance(sig, str) and "." not in sig for sig in rsp)
     else:
         assert all(isinstance(cred, str) and cred.endswith("~") for cred in rsp)

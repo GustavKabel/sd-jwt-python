@@ -1,7 +1,7 @@
 """
-Phase 2 saltBC+ instantiation with RSA-FDH signatures.
+Phase 2 sdjwtBC+ instantiation with RSA-FDH signatures.
 
-Thin subclasses over Phase 1's SaltBCPlusIssuer / SaltBCPlusUser and stock
+Thin subclasses over Phase 1's SDJWTBCPlusIssuer / SDJWTBCPlusUser and stock
 SDJWTVerifier that swap ECDSA for RSA-FDH signatures while reusing Phase 1's
 salt, decoy, alphanumeric digest ordering.
 """
@@ -17,18 +17,18 @@ from sd_jwt.rsa_fdh import (
     rsa_fdh_sign,
     rsa_fdh_verify,
 )
-from sd_jwt.saltbc_plus import (
-    SaltBCPlusIssuer,
-    SaltBCPlusUser,
-    SaltBCPlusVerificationError,
+from sd_jwt.sdjwtbc_plus import (
+    SDJWTBCPlusIssuer,
+    SDJWTBCPlusUser,
+    SDJWTBCPlusVerificationError,
 )
 from sd_jwt.verifier import SDJWTVerifier
 
 RSA_FDH_SIGN_ALG: str = "RSA-FDH-SHA256"
 
 
-class SaltBCPlusRSAFDHIssuer(SaltBCPlusIssuer):
-    # saltBC+ Issuer with RSA-FDH signatures.
+class SDJWTBCPlusRSAFDHIssuer(SDJWTBCPlusIssuer):
+    # sdjwtBC+ Issuer with RSA-FDH signatures.
 
     def __init__(
         self,
@@ -43,7 +43,7 @@ class SaltBCPlusRSAFDHIssuer(SaltBCPlusIssuer):
         keys_list = issuer_keys if isinstance(issuer_keys, list) else [issuer_keys]
         if len(keys_list) != 1 or not isinstance(keys_list[0], RSAFDHPrivateKey):
             raise ValueError(
-                "SaltBCPlusRSAFDHIssuer requires a single RSAFDHPrivateKey signing key isk"
+                "SDJWTBCPlusRSAFDHIssuer requires a single RSAFDHPrivateKey signing key isk"
             )
 
         super().__init__(
@@ -70,9 +70,9 @@ class SaltBCPlusRSAFDHIssuer(SaltBCPlusIssuer):
         return f"{protected_b64}.{payload_b64}.{sig_b64}"
 
 
-class SaltBCPlusRSAFDHUser(SaltBCPlusUser):
+class SDJWTBCPlusRSAFDHUser(SDJWTBCPlusUser):
     """
-    saltBC+ User algorithms ReqCreds, FinCreds with RSA-FDH
+    sdjwtBC+ User algorithms ReqCreds, FinCreds with RSA-FDH
     """
 
     def __init__(self, sign_alg: str = RSA_FDH_SIGN_ALG):
@@ -85,13 +85,13 @@ class SaltBCPlusRSAFDHUser(SaltBCPlusUser):
     ) -> None:
         # Compute SIG.Vf with RSA-FDH verification.
         if not isinstance(issuer_public_key, RSAFDHPublicKey):
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 "FinCreds aborted: issuer_public_key must be an RSAFDHPublicKey"
             )
 
         parts = compact_jws.split(".")
         if len(parts) != 3 or not all(parts):
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 "FinCreds aborted: malformed compact JWS"
             )
         protected_b64, payload_b64, sig_b64 = parts
@@ -99,20 +99,20 @@ class SaltBCPlusRSAFDHUser(SaltBCPlusUser):
         try:
             sig_bytes = b64url_decode(sig_b64)
         except ValueError as exc:
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 f"FinCreds aborted: malformed signature encoding ({exc})"
             ) from exc
 
         signing_input = f"{protected_b64}.{payload_b64}".encode("ascii")
         if not rsa_fdh_verify(issuer_public_key, signing_input, sig_bytes):
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 "FinCreds aborted: RSA-FDH signature invalid for the expected payload"
             )
 
 
-class SaltBCPlusRSAFDHVerifier(SDJWTVerifier):
+class SDJWTBCPlusRSAFDHVerifier(SDJWTVerifier):
     """
-    saltBC+ Verifier for presentations with RSA-FDH signatures.
+    sdjwtBC+ Verifier for presentations with RSA-FDH signatures.
 
     Verifies JWS header alg, RSA-FDH signature, and delegates
     selective-disclosure to SDJWTVerifier.
@@ -128,9 +128,9 @@ class SaltBCPlusRSAFDHVerifier(SDJWTVerifier):
         sign_alg: str = RSA_FDH_SIGN_ALG,
     ):
         if serialization_format != "compact":
-            raise ValueError("SaltBCPlusRSAFDHVerifier only supports compact serialization.")
+            raise ValueError("SDJWTBCPlusRSAFDHVerifier only supports compact serialization.")
         if expected_aud is not None or expected_nonce is not None:
-            raise ValueError("Holder key binding is out of scope for saltBC+")
+            raise ValueError("Holder key binding is out of scope for sdjwtBC+")
 
         self._expected_sign_alg = sign_alg
         super().__init__(
@@ -150,7 +150,7 @@ class SaltBCPlusRSAFDHVerifier(SDJWTVerifier):
 
         parts = self._unverified_input_sd_jwt.split(".")
         if len(parts) != 3 or not all(parts):
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 "VfPres aborted: malformed compact JWS in presentation"
             )
         protected_b64, payload_b64, sig_b64 = parts
@@ -160,23 +160,23 @@ class SaltBCPlusRSAFDHVerifier(SDJWTVerifier):
             payload_bytes = b64url_decode(payload_b64)
             sig_bytes = b64url_decode(sig_b64)
         except ValueError as exc:
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 f"VfPres aborted: malformed Base64url encoding ({exc})"
             ) from exc
 
         try:
             unverified_header_parameters = json.loads(protected_bytes.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 "VfPres aborted: malformed protected header JSON"
             ) from exc
 
         if not isinstance(unverified_header_parameters, dict):
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 "VfPres aborted: protected header must be a JSON object"
             )
         if unverified_header_parameters.get("alg") != expected_alg:
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 f"VfPres aborted: unexpected header alg {unverified_header_parameters.get('alg')!r}"
             )
 
@@ -186,20 +186,20 @@ class SaltBCPlusRSAFDHVerifier(SDJWTVerifier):
             unverified_header_parameters,
         )
         if not isinstance(issuer_public_key, RSAFDHPublicKey):
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 "VfPres aborted: cb_get_issuer_key must return an RSAFDHPublicKey"
             )
 
         signing_input = f"{protected_b64}.{payload_b64}".encode("ascii")
         if not rsa_fdh_verify(issuer_public_key, signing_input, sig_bytes):
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 "VfPres aborted: invalid RSA-FDH signature"
             )
 
         try:
             self._sd_jwt_payload = json.loads(payload_bytes.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise SaltBCPlusVerificationError(
+            raise SDJWTBCPlusVerificationError(
                 "VfPres aborted: malformed payload JSON"
             ) from exc
 

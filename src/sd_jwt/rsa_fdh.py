@@ -1,6 +1,6 @@
 """
     RSA-FDH implementation based on RFC 9381,
-    provides a unique signature scheme primitive for saltBC+ phase 2
+    provides a unique signature scheme primitive for sdjwtBC+ phase 2
 
     Implements KGen, SIG.Sign, SIG.Vf, where rsa_fdh_sign corresponds to VRF_prove and rsa_fdh_verify corresponds to VRF_verify
 

@@ -2,18 +2,18 @@ from jwcrypto import jwk, jws
 
 from sd_jwt.common import SDObj
 from sd_jwt.holder import SDJWTHolder
-from sd_jwt.saltbc_plus import SaltBCPlusIssuer, SaltBCPlusUser, _canonical_json
+from sd_jwt.sdjwtbc_plus import SDJWTBCPlusIssuer, SDJWTBCPlusUser, _canonical_json
 from sd_jwt.verifier import SDJWTVerifier
 
 """
 To run and compare directly against baseline_sdjwtbc (0004):
-    pytest tests/test_benchmark_saltbc_plus.py \
+    pytest tests/test_benchmark_sdjwtbc_plus.py \
       --benchmark-warmup=on \
       --benchmark-disable-gc \
       --benchmark-columns=mean,median,stddev,ops \
       --benchmark-group-by=func \
       --benchmark-sort=mean \
-      --benchmark-save=phase1_saltbc_plus_ecdsa \
+      --benchmark-save=phase1_sdjwtbc_plus_ecdsa \
       --benchmark-compare=0004
 """
 
@@ -33,10 +33,10 @@ issuer_public_jwk = issuer_key.export(private_key=False, as_dict=True)
 issuer_public_jwk_obj = jwk.JWK(**issuer_public_jwk)
 
 # Pre-compute ReqCreds, Issue, FinCreds, and Present for isolated benchmarks
-user_wallet = SaltBCPlusUser(sign_alg="ES256")
+user_wallet = SDJWTBCPlusUser(sign_alg="ES256")
 user_state, req = user_wallet.req_creds(USER_CLAIMS, max_attributes=MAX_ATTRIBUTES)
 
-issuer = SaltBCPlusIssuer(
+issuer = SDJWTBCPlusIssuer(
     user_claims=USER_CLAIMS,
     req=req,
     issuer_keys=[issuer_key],
@@ -65,7 +65,7 @@ def test_benchmark_req_creds(benchmark):
 
 def test_benchmark_salt_and_hash(benchmark):
     # SaltedHash + Order: hashing on Issuer using user-supplied salts.
-    base_issuer = SaltBCPlusIssuer(
+    base_issuer = SDJWTBCPlusIssuer(
         user_claims=USER_CLAIMS,
         req=req,
         issuer_keys=[issuer_key],
@@ -87,7 +87,7 @@ def test_benchmark_salt_and_hash(benchmark):
 def test_benchmark_sign(benchmark):
     # SIG.Sign Raw ECDSA signing over n-digest payload pl.
     payload = _canonical_json(issuer.sd_jwt_payload).encode("utf-8")
-    protected_header = _canonical_json({"alg": "ES256", "typ": SaltBCPlusIssuer.SD_JWT_HEADER})
+    protected_header = _canonical_json({"alg": "ES256", "typ": SDJWTBCPlusIssuer.SD_JWT_HEADER})
 
     def raw_sign():
         token = jws.JWS(payload)
@@ -100,7 +100,7 @@ def test_benchmark_sign(benchmark):
 def test_benchmark_issue(benchmark):
     # Issue: Deterministic SaltedHash + alphanumeric Order + SIG.Sign -> rsp
     def issue_credential():
-        iss = SaltBCPlusIssuer(
+        iss = SDJWTBCPlusIssuer(
             user_claims=USER_CLAIMS,
             req=req,
             issuer_keys=[issuer_key],

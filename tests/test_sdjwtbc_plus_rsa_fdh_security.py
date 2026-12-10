@@ -13,12 +13,12 @@ from sd_jwt.rsa_fdh import (
     rsa_fdh_sign,
     rsa_fdh_verify,
 )
-from sd_jwt.saltbc_plus import SaltBCPlusVerificationError, _canonical_json
-from sd_jwt.saltbc_plus_rsa_fdh import (
+from sd_jwt.sdjwtbc_plus import SDJWTBCPlusVerificationError, _canonical_json
+from sd_jwt.sdjwtbc_plus_rsa_fdh import (
     RSA_FDH_SIGN_ALG,
-    SaltBCPlusRSAFDHIssuer,
-    SaltBCPlusRSAFDHUser,
-    SaltBCPlusRSAFDHVerifier,
+    SDJWTBCPlusRSAFDHIssuer,
+    SDJWTBCPlusRSAFDHUser,
+    SDJWTBCPlusRSAFDHVerifier,
 )
 
 MAX_ATTRIBUTES = 10
@@ -49,7 +49,7 @@ def rsa3072_keypair():
 @pytest.fixture
 def setup_parties_2048(rsa2048_keypair):
     sk, pk = rsa2048_keypair
-    user = SaltBCPlusRSAFDHUser()
+    user = SDJWTBCPlusRSAFDHUser()
     state, req = user.req_creds(USER_CLAIMS, max_attributes=MAX_ATTRIBUTES)
     return sk, pk, user, state, req
 
@@ -66,10 +66,10 @@ def _replace_presentation_sig(presentation: str, new_sig_b64: str) -> str:
 def test_honest_partial_and_full_disclosure(key_size, rsa2048_keypair, rsa3072_keypair):
     # Honest KGen -> ReqCreds -> Issue -> FinCreds -> Present -> VfPres
     sk, pk = rsa2048_keypair if key_size == 2048 else rsa3072_keypair
-    user = SaltBCPlusRSAFDHUser()
+    user = SDJWTBCPlusRSAFDHUser()
     state, req = user.req_creds(USER_CLAIMS, max_attributes=MAX_ATTRIBUTES)
 
-    issuer = SaltBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
+    issuer = SDJWTBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
     assert len(issuer.sd_jwt_payload["_sd"]) == MAX_ATTRIBUTES
     assert issuer.sd_jwt_issuance is None
     assert len(b64url_decode(issuer.rsp)) == sk.modulus_len()
@@ -79,7 +79,7 @@ def test_honest_partial_and_full_disclosure(key_size, rsa2048_keypair, rsa3072_k
     # Partial disclosure (1 of |A| attributes)
     holder = SDJWTHolder(finalized_cred)
     holder.create_presentation({"given_name": True})
-    verifier = SaltBCPlusRSAFDHVerifier(
+    verifier = SDJWTBCPlusRSAFDHVerifier(
         holder.sd_jwt_presentation,
         cb_get_issuer_key=lambda iss, hdr: pk,
         expected_aud=None,
@@ -92,7 +92,7 @@ def test_honest_partial_and_full_disclosure(key_size, rsa2048_keypair, rsa3072_k
     # Full disclosure
     holder_full = SDJWTHolder(finalized_cred)
     holder_full.create_presentation({k.value: True for k in USER_CLAIMS})
-    verifier_full = SaltBCPlusRSAFDHVerifier(
+    verifier_full = SDJWTBCPlusRSAFDHVerifier(
         holder_full.sd_jwt_presentation,
         cb_get_issuer_key=lambda iss, hdr: pk,
         expected_aud=None,
@@ -113,9 +113,9 @@ def test_honest_roundtrip_with_kid():
     assert "kid" in sk and sk["kid"] == "issuer-rsa-fdh-1"
     assert "kid" in pk and pk["kid"] == "issuer-rsa-fdh-1"
 
-    user = SaltBCPlusRSAFDHUser()
+    user = SDJWTBCPlusRSAFDHUser()
     state, req = user.req_creds(USER_CLAIMS, max_attributes=MAX_ATTRIBUTES)
-    issuer = SaltBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
+    issuer = SDJWTBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
     cred = user.fin_creds(state, issuer.rsp, pk)
 
     holder = SDJWTHolder(cred)
@@ -127,7 +127,7 @@ def test_honest_roundtrip_with_kid():
         seen_headers.update(hdr)
         return pk
 
-    verifier = SaltBCPlusRSAFDHVerifier(
+    verifier = SDJWTBCPlusRSAFDHVerifier(
         holder.sd_jwt_presentation,
         cb_get_issuer_key=get_key,
     )
@@ -143,11 +143,11 @@ def test_deterministic_unique_signature_and_key_binding(
     sk, pk, user, state, req = setup_parties_2048
     _, other_pk = rsa3072_keypair
 
-    issuer_1 = SaltBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
-    issuer_2 = SaltBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
+    issuer_1 = SDJWTBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
+    issuer_2 = SDJWTBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
     assert issuer_1.rsp == issuer_2.rsp
 
-    msg = b"saltBC+ deterministic signing input"
+    msg = b"sdjwtBC+ deterministic signing input"
     sig_1 = rsa_fdh_sign(sk, msg)
     sig_2 = rsa_fdh_sign(sk, msg)
     assert sig_1 == sig_2
@@ -155,13 +155,13 @@ def test_deterministic_unique_signature_and_key_binding(
     assert rsa_fdh_verify(other_pk, msg, sig_1) is False
 
     # Cross-key verification fails in FinCreds
-    with pytest.raises(SaltBCPlusVerificationError):
+    with pytest.raises(SDJWTBCPlusVerificationError):
         user.fin_creds(state, issuer_1.rsp, other_pk)
 
 
 def test_rejects_wrong_signature_byte_length(setup_parties_2048):
     sk, pk, user, state, req = setup_parties_2048
-    issuer = SaltBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
+    issuer = SDJWTBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
     cred = user.fin_creds(state, issuer.rsp, pk)
 
     sig_bytes = b64url_decode(issuer.rsp)
@@ -179,11 +179,11 @@ def test_rejects_wrong_signature_byte_length(setup_parties_2048):
 
     for bad_sig in (too_long, too_short):
         bad_rsp = b64url_encode(bad_sig)
-        with pytest.raises(SaltBCPlusVerificationError):
+        with pytest.raises(SDJWTBCPlusVerificationError):
             user.fin_creds(state, bad_rsp, pk)
         tampered_pres = _replace_presentation_sig(holder.sd_jwt_presentation, bad_rsp)
-        with pytest.raises(SaltBCPlusVerificationError):
-            SaltBCPlusRSAFDHVerifier(tampered_pres, cb_get_issuer_key=lambda i, h: pk)
+        with pytest.raises(SDJWTBCPlusVerificationError):
+            SDJWTBCPlusRSAFDHVerifier(tampered_pres, cb_get_issuer_key=lambda i, h: pk)
 
 
 def test_rejects_out_of_range_signature_s_ge_n(setup_parties_2048):
@@ -192,7 +192,7 @@ def test_rejects_out_of_range_signature_s_ge_n(setup_parties_2048):
     upper_bound = 1 << (8 * k)
 
     # 1. Exact k-byte encoding of s = n must be rejected in FinCreds and VfPres
-    issuer = SaltBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
+    issuer = SDJWTBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
     cred = user.fin_creds(state, issuer.rsp, pk)
     s_eq_n_bytes = i2osp(pk.n, k)
     s_eq_n_b64 = b64url_encode(s_eq_n_bytes)
@@ -201,14 +201,14 @@ def test_rejects_out_of_range_signature_s_ge_n(setup_parties_2048):
     signing_input = f"{jws_parts[0]}.{jws_parts[1]}".encode("ascii")
     assert rsa_fdh_verify(pk, signing_input, s_eq_n_bytes) is False
 
-    with pytest.raises(SaltBCPlusVerificationError):
+    with pytest.raises(SDJWTBCPlusVerificationError):
         user.fin_creds(state, s_eq_n_b64, pk)
 
     holder = SDJWTHolder(cred)
     holder.create_presentation({"given_name": True})
     tampered_pres = _replace_presentation_sig(holder.sd_jwt_presentation, s_eq_n_b64)
-    with pytest.raises(SaltBCPlusVerificationError):
-        SaltBCPlusRSAFDHVerifier(tampered_pres, cb_get_issuer_key=lambda i, h: pk)
+    with pytest.raises(SDJWTBCPlusVerificationError):
+        SDJWTBCPlusRSAFDHVerifier(tampered_pres, cb_get_issuer_key=lambda i, h: pk)
 
     # 2. Genuine k-byte modular equivalent s' = s + n < 2^(8k) satisfies (s')^e == s^e (mod n),
     #    proving rsa_fdh_verify actively enforces 0 <= s < n rather than relying on mod n.
@@ -231,30 +231,30 @@ def test_rejects_out_of_range_signature_s_ge_n(setup_parties_2048):
 
 def test_rejects_malformed_or_corrupted_signature_and_tampered_alg(setup_parties_2048):
     sk, pk, user, state, req = setup_parties_2048
-    issuer = SaltBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
+    issuer = SDJWTBCPlusRSAFDHIssuer(USER_CLAIMS, req, issuer_keys=[sk])
     cred = user.fin_creds(state, issuer.rsp, pk)
 
     # Malformed rsp rejected by FinCreds
-    with pytest.raises(SaltBCPlusVerificationError):
+    with pytest.raises(SDJWTBCPlusVerificationError):
         user.fin_creds(state, "not.a.bare_sig", pk)
-    with pytest.raises(SaltBCPlusVerificationError):
+    with pytest.raises(SDJWTBCPlusVerificationError):
         user.fin_creds(state, "sig~with~tilde", pk)
 
     # Corrupted signature character rejected by FinCreds and VfPres
     bad_char = "A" if issuer.rsp[0] != "A" else "B"
     corrupted_rsp = bad_char + issuer.rsp[1:]
-    with pytest.raises(SaltBCPlusVerificationError):
+    with pytest.raises(SDJWTBCPlusVerificationError):
         user.fin_creds(state, corrupted_rsp, pk)
 
     holder = SDJWTHolder(cred)
     holder.create_presentation({"given_name": True})
     tampered_pres = _replace_presentation_sig(holder.sd_jwt_presentation, corrupted_rsp)
-    with pytest.raises(SaltBCPlusVerificationError):
-        SaltBCPlusRSAFDHVerifier(tampered_pres, cb_get_issuer_key=lambda i, h: pk)
+    with pytest.raises(SDJWTBCPlusVerificationError):
+        SDJWTBCPlusRSAFDHVerifier(tampered_pres, cb_get_issuer_key=lambda i, h: pk)
 
     # Tampered alg in JWS header rejected by VfPres even if validly signed under isk
     bad_hdr_b64 = b64url_encode(
-        _canonical_json({"alg": "ES256", "typ": SaltBCPlusRSAFDHIssuer.SD_JWT_HEADER}).encode("utf-8")
+        _canonical_json({"alg": "ES256", "typ": SDJWTBCPlusRSAFDHIssuer.SD_JWT_HEADER}).encode("utf-8")
     )
     payload_b64 = issuer.serialized_sd_jwt.split(".")[1]
     bad_alg_sig = b64url_encode(
@@ -262,8 +262,8 @@ def test_rejects_malformed_or_corrupted_signature_and_tampered_alg(setup_parties
     )
     parts = holder.sd_jwt_presentation.split("~")
     parts[0] = f"{bad_hdr_b64}.{payload_b64}.{bad_alg_sig}"
-    with pytest.raises(SaltBCPlusVerificationError):
-        SaltBCPlusRSAFDHVerifier("~".join(parts), cb_get_issuer_key=lambda i, h: pk)
+    with pytest.raises(SDJWTBCPlusVerificationError):
+        SDJWTBCPlusRSAFDHVerifier("~".join(parts), cb_get_issuer_key=lambda i, h: pk)
 
 
 def test_rejects_subverted_attribute_salt(setup_parties_2048):
@@ -272,8 +272,8 @@ def test_rejects_subverted_attribute_salt(setup_parties_2048):
     tampered_req = copy.deepcopy(req)
     tampered_req["attr_salts"]["given_name"] = "subverted_salt_123456"
 
-    subverted_issuer = SaltBCPlusRSAFDHIssuer(USER_CLAIMS, tampered_req, issuer_keys=[sk])
-    with pytest.raises(SaltBCPlusVerificationError):
+    subverted_issuer = SDJWTBCPlusRSAFDHIssuer(USER_CLAIMS, tampered_req, issuer_keys=[sk])
+    with pytest.raises(SDJWTBCPlusVerificationError):
         user.fin_creds(state, subverted_issuer.rsp, pk)
 
 
@@ -283,8 +283,8 @@ def test_rejects_subverted_decoy_digest(setup_parties_2048):
     tampered_req = copy.deepcopy(req)
     tampered_req["decoy_salts"][0] = "subverted_decoy_salt_999"
 
-    subverted_issuer = SaltBCPlusRSAFDHIssuer(USER_CLAIMS, tampered_req, issuer_keys=[sk])
-    with pytest.raises(SaltBCPlusVerificationError):
+    subverted_issuer = SDJWTBCPlusRSAFDHIssuer(USER_CLAIMS, tampered_req, issuer_keys=[sk])
+    with pytest.raises(SDJWTBCPlusVerificationError):
         user.fin_creds(state, subverted_issuer.rsp, pk)
 
 
@@ -292,7 +292,7 @@ def test_rejects_subverted_digest_order(setup_parties_2048):
     # Phase 1 regression: Digest-Order Attack
     sk, pk, user, state, req = setup_parties_2048
 
-    class PermutingIssuer(SaltBCPlusRSAFDHIssuer):
+    class PermutingIssuer(SDJWTBCPlusRSAFDHIssuer):
         def _create_signed_jws(self):
             sorted_sd = list(self.sd_jwt_payload["_sd"])
             permuted_sd = list(reversed(sorted_sd))
@@ -301,5 +301,5 @@ def test_rejects_subverted_digest_order(setup_parties_2048):
             super()._create_signed_jws()
 
     subverted_issuer = PermutingIssuer(USER_CLAIMS, req, issuer_keys=[sk])
-    with pytest.raises(SaltBCPlusVerificationError):
+    with pytest.raises(SDJWTBCPlusVerificationError):
         user.fin_creds(state, subverted_issuer.rsp, pk)
